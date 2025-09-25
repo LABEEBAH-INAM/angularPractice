@@ -1,0 +1,46 @@
+<h1>Basics of Reactive Form</h1>
+<form action="" method="post">
+    <input type="text"  placeholder="Enter Your Name:" [formControl]="name">
+    <br><br>
+    <input type="text"  placeholder="Enter Your Password:" [formControl]="password">
+    <br><br>
+<h3>{{name.value}} </h3>
+<h3>{{password.value}} </h3>
+    <button type="button" (click)="displayValue()">Login</button>
+    <button type="button" (click)="setValue()">Set Values in Fields</button>
+</form>
+<h1>Form Grouping</h1>
+<ul>
+<li>Organization and readability</li>
+<li>Validation and Error Handling,</li>
+<li>aCCessing Group Values</li>
+</ul>
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <input type="text"  placeholder="Enter Your Name:" formControlName="name">
+    <br>
+    <span *ngIf="nameControl?.hasError('required')" class="error" >Name is Required </span>
+    <span *ngIf="nameControl?.invalid && (nameControl?.dirty || nameControl?.touched)" class="error"> Do not exceed 15 digits</span>
+    <br><br>
+
+
+    <input type="text"  placeholder="Enter Your Email:"  formControlName="email">
+    <span *ngIf="emailControl?.hasError('required')" class="error">Email is required</span>
+    <br><span *ngIf="emailControl?.invalid && (emailControl?.dirty || emailControl?.touched)" class="error"> -Provide Email</span>
+    <br><br>
+    <input type="text"  placeholder="Enter Your Password:"   formControlName="password">
+    <span *ngIf="passwordControl?.hasError('required')" class="error">Password is Required</span>
+    <br>
+    <span *ngIf="passwordControl?.invalid && (passwordControl?.dirty || passwordControl?.touched)" class="error">-provide Password</span>
+    <br><br>
+
+
+<button type="submit">Submit</button>
+<button type="button" (click)="setValue2()">Set Value</button>
+</form>
+<p>
+    {{this.profileForm.value.name}}<br>
+        {{this.profileForm.value.email}}<br>
+    {{this.profileForm.value.password}}<br>
+
+
+</p>
